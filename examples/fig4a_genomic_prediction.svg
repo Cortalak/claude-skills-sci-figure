@@ -1,0 +1,333 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Arial, Helvetica, sans-serif">
+  <title>Fig 4a – Prediction of genomic alterations from urinary EV-derived miRNA profiles</title>
+
+  <defs>
+    <!-- Arrowheads -->
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#5A5A5A"/>
+    </marker>
+    <marker id="arrow-teal" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#7DBCAB"/>
+    </marker>
+    <!-- Exosome gradient -->
+    <radialGradient id="exoGrad" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#d6ecf5"/>
+      <stop offset="100%" stop-color="#9DC3E6"/>
+    </radialGradient>
+    <!-- Urine gradient -->
+    <linearGradient id="urineGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5E6B8"/>
+      <stop offset="100%" stop-color="#E8BF8B"/>
+    </linearGradient>
+    <!-- Tissue gradient -->
+    <linearGradient id="tissueGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8C4B8"/>
+      <stop offset="100%" stop-color="#D49E8D"/>
+    </linearGradient>
+    <!-- DNA gradient -->
+    <linearGradient id="dnaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C9A3BF"/>
+      <stop offset="100%" stop-color="#B08BA5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="520" fill="#FFFFFF"/>
+  <rect x="1" y="1" width="958" height="518" fill="none" stroke="#E0E0E0" stroke-width="0.5"/>
+
+  <!-- Panel label -->
+  <text x="25" y="30" font-size="16" font-weight="bold" fill="#2D2D2D">a</text>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 1: SAMPLE COLLECTION (left) -->
+  <!-- ============================================================ -->
+  <g id="section_samples" transform="translate(55, 70)">
+    <!-- Section background -->
+    <rect x="-15" y="-15" width="145" height="400" rx="10" fill="#f7f9fb" stroke="none"/>
+
+    <!-- URINE TUBE -->
+    <g id="urine_tube" transform="translate(50, 30)">
+      <!-- Tube body -->
+      <rect x="-18" y="0" width="36" height="80" rx="4" fill="url(#urineGrad)" stroke="#C4A060" stroke-width="1"/>
+      <!-- Tube cap -->
+      <rect x="-22" y="-12" width="44" height="14" rx="3" fill="#E8BF8B" stroke="#C4A060" stroke-width="1"/>
+      <!-- Liquid level line -->
+      <line x1="-14" y1="25" x2="14" y2="25" stroke="#C4A060" stroke-width="0.5" stroke-dasharray="2,2"/>
+      <!-- Meniscus highlight -->
+      <ellipse cx="0" cy="26" rx="12" ry="2" fill="#F5E6B8" opacity="0.6"/>
+      <!-- Little exosomes floating in urine -->
+      <circle cx="-6" cy="40" r="3" fill="url(#exoGrad)" stroke="#7BAFC9" stroke-width="0.5"/>
+      <circle cx="5" cy="50" r="2.5" fill="url(#exoGrad)" stroke="#7BAFC9" stroke-width="0.5"/>
+      <circle cx="-2" cy="60" r="2" fill="url(#exoGrad)" stroke="#7BAFC9" stroke-width="0.5"/>
+      <circle cx="8" cy="38" r="1.8" fill="url(#exoGrad)" stroke="#7BAFC9" stroke-width="0.5"/>
+    </g>
+    <text x="50" y="128" text-anchor="middle" font-size="10" font-weight="bold" fill="#2D2D2D">Urine</text>
+    <text x="50" y="141" text-anchor="middle" font-size="8" fill="#5A5A5A">EV-derived miRNAs</text>
+
+    <!-- miRNA hairpins coming out -->
+    <g id="mirna_hairpins" transform="translate(50, 160)">
+      <!-- Hairpin 1 -->
+      <path d="M-12,0 C-12,-14 0,-18 0,-8 C0,-18 12,-14 12,0" fill="none" stroke="#7DBCAB" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Hairpin 2 -->
+      <path d="M-12,18 C-12,4 0,0 0,10 C0,0 12,4 12,18" fill="none" stroke="#7DBCAB" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <text x="50" y="204" text-anchor="middle" font-size="7.5" fill="#7DBCAB" font-style="italic">miRNA</text>
+
+    <!-- Vertical dashed line = "paired" -->
+    <line x1="50" y1="218" x2="50" y2="238" stroke="#5A5A5A" stroke-width="0.6" stroke-dasharray="2,2"/>
+    <text x="50" y="250" text-anchor="middle" font-size="7" fill="#5A5A5A" font-style="italic">sample-matched</text>
+    <line x1="50" y1="255" x2="50" y2="270" stroke="#5A5A5A" stroke-width="0.6" stroke-dasharray="2,2"/>
+
+    <!-- TISSUE BLOCK (FFPE) -->
+    <g id="tissue_block" transform="translate(50, 280)">
+      <!-- Block (3D-ish) -->
+      <polygon points="-20,10 0,0 40,0 20,10 20,45 -20,45" fill="url(#tissueGrad)" stroke="#B07E6E" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="0,0 40,0 40,35 20,45 20,10 0,0" fill="#D49E8D" stroke="#B07E6E" stroke-width="1" opacity="0.7" stroke-linejoin="round"/>
+      <!-- Cross-section lines -->
+      <line x1="-10" y1="22" x2="10" y2="22" stroke="#B07E6E" stroke-width="0.4" opacity="0.5"/>
+      <line x1="-12" y1="30" x2="8" y2="30" stroke="#B07E6E" stroke-width="0.4" opacity="0.5"/>
+    </g>
+    <text x="55" y="342" text-anchor="middle" font-size="10" font-weight="bold" fill="#2D2D2D">Tumor Tissue</text>
+    <text x="55" y="355" text-anchor="middle" font-size="8" fill="#5A5A5A">FFPE / Targeted-seq</text>
+
+    <!-- DNA helix snippet below tissue -->
+    <g id="dna_helix" transform="translate(50, 365)">
+      <path d="M-10,0 C-5,5 5,5 10,0 C15,-5 25,-5 30,0" fill="none" stroke="#C9A3BF" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M-10,0 C-5,-5 5,-5 10,0 C15,5 25,5 30,0" fill="none" stroke="#9DC3E6" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Rungs -->
+      <line x1="-4" y1="-2" x2="-4" y2="2" stroke="#AAAAAA" stroke-width="0.8"/>
+      <line x1="4" y1="-2.5" x2="4" y2="2.5" stroke="#AAAAAA" stroke-width="0.8"/>
+      <line x1="12" y1="-1" x2="12" y2="1" stroke="#AAAAAA" stroke-width="0.8"/>
+      <line x1="20" y1="-2.5" x2="20" y2="2.5" stroke="#AAAAAA" stroke-width="0.8"/>
+    </g>
+    <text x="60" y="385" text-anchor="middle" font-size="7.5" fill="#B08BA5" font-style="italic">DNA</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- FLOW ARROWS: Samples → Data Matrix -->
+  <!-- ============================================================ -->
+  <!-- miRNA track arrow -->
+  <path d="M175,215 C220,215 220,195 260,195" fill="none" stroke="#5A5A5A" stroke-width="1" marker-end="url(#arrow)"/>
+  <!-- DNA track arrow -->
+  <path d="M175,370 C220,370 220,330 260,330" fill="none" stroke="#5A5A5A" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 2: DATA REPRESENTATION (center-left) -->
+  <!-- ============================================================ -->
+  <g id="section_data" transform="translate(270, 120)">
+    <rect x="-10" y="-10" width="165" height="310" rx="10" fill="#f9faf7" stroke="none"/>
+
+    <!-- miRNA expression matrix (top) -->
+    <text x="70" y="8" text-anchor="middle" font-size="9" font-weight="bold" fill="#2D2D2D">miRNA Expression</text>
+    <g transform="translate(15, 18)">
+      <!-- Grid of colored cells representing a heatmap -->
+      <rect x="0" y="0" width="110" height="80" rx="3" fill="#EDEDED" stroke="#CCCCCC" stroke-width="0.5"/>
+      <!-- Row labels -->
+      <text x="-3" y="12" text-anchor="end" font-size="5.5" fill="#5A5A5A">miR-192</text>
+      <text x="-3" y="24" text-anchor="end" font-size="5.5" fill="#5A5A5A">miR-215</text>
+      <text x="-3" y="36" text-anchor="end" font-size="5.5" fill="#5A5A5A">miR-574</text>
+      <text x="-3" y="48" text-anchor="end" font-size="5.5" fill="#5A5A5A">miR-27a</text>
+      <text x="-3" y="60" text-anchor="end" font-size="5.5" fill="#5A5A5A">miR-23a</text>
+      <text x="-3" y="72" text-anchor="end" font-size="5.5" fill="#5A5A5A">...</text>
+      <!-- Heatmap cells (3 cols = samples, subtle color variation) -->
+      <!-- Col 1 -->
+      <rect x="4" y="4" width="16" height="9" rx="1" fill="#9DC3E6" opacity="0.7"/>
+      <rect x="4" y="16" width="16" height="9" rx="1" fill="#7DBCAB" opacity="0.5"/>
+      <rect x="4" y="28" width="16" height="9" rx="1" fill="#9DC3E6" opacity="0.9"/>
+      <rect x="4" y="40" width="16" height="9" rx="1" fill="#E8BF8B" opacity="0.6"/>
+      <rect x="4" y="52" width="16" height="9" rx="1" fill="#7DBCAB" opacity="0.8"/>
+      <rect x="4" y="64" width="16" height="9" rx="1" fill="#EDEDED"/>
+      <!-- Col 2 -->
+      <rect x="24" y="4" width="16" height="9" rx="1" fill="#7DBCAB" opacity="0.8"/>
+      <rect x="24" y="16" width="16" height="9" rx="1" fill="#9DC3E6" opacity="0.5"/>
+      <rect x="24" y="28" width="16" height="9" rx="1" fill="#E8BF8B" opacity="0.7"/>
+      <rect x="24" y="40" width="16" height="9" rx="1" fill="#9DC3E6" opacity="0.6"/>
+      <rect x="24" y="52" width="16" height="9" rx="1" fill="#9DC3E6" opacity="0.4"/>
+      <rect x="24" y="64" width="16" height="9" rx="1" fill="#EDEDED"/>
+      <!-- Col 3 -->
+      <rect x="44" y="4" width="16" height="9" rx="1" fill="#E8BF8B" opacity="0.5"/>
+      <rect x="44" y="16" width="16" height="9" rx="1" fill="#7DBCAB" opacity="0.9"/>
+      <rect x="44" y="28" width="16" height="9" rx="1" fill="#7DBCAB" opacity="0.6"/>
+      <rect x="44" y="40" width="16" height="9" rx="1" fill="#9DC3E6" opacity="0.8"/>
+      <rect x="44" y="52" width="16" height="9" rx="1" fill="#E8BF8B" opacity="0.9"/>
+      <rect x="44" y="64" width="16" height="9" rx="1" fill="#EDEDED"/>
+      <!-- Col 4 -->
+      <rect x="64" y="4" width="16" height="9" rx="1" fill="#9DC3E6" opacity="0.6"/>
+      <rect x="64" y="16" width="16" height="9" rx="1" fill="#E8BF8B" opacity="0.8"/>
+      <rect x="64" y="28" width="16" height="9" rx="1" fill="#9DC3E6" opacity="0.5"/>
+      <rect x="64" y="40" width="16" height="9" rx="1" fill="#7DBCAB" opacity="0.7"/>
+      <rect x="64" y="52" width="16" height="9" rx="1" fill="#7DBCAB" opacity="0.5"/>
+      <rect x="64" y="64" width="16" height="9" rx="1" fill="#EDEDED"/>
+      <!-- Col 5 -->
+      <rect x="84" y="4" width="16" height="9" rx="1" fill="#7DBCAB" opacity="0.6"/>
+      <rect x="84" y="16" width="16" height="9" rx="1" fill="#9DC3E6" opacity="0.7"/>
+      <rect x="84" y="28" width="16" height="9" rx="1" fill="#E8BF8B" opacity="0.5"/>
+      <rect x="84" y="40" width="16" height="9" rx="1" fill="#E8BF8B" opacity="0.4"/>
+      <rect x="84" y="52" width="16" height="9" rx="1" fill="#9DC3E6" opacity="0.9"/>
+      <rect x="84" y="64" width="16" height="9" rx="1" fill="#EDEDED"/>
+    </g>
+    <text x="70" y="108" text-anchor="middle" font-size="7" fill="#5A5A5A">samples →</text>
+
+    <!-- Separator -->
+    <line x1="20" y1="125" x2="120" y2="125" stroke="#DDDDDD" stroke-width="0.5"/>
+
+    <!-- Mutation matrix (bottom) -->
+    <text x="70" y="145" text-anchor="middle" font-size="9" font-weight="bold" fill="#2D2D2D">Genomic Alterations</text>
+    <g transform="translate(15, 155)">
+      <rect x="0" y="0" width="110" height="60" rx="3" fill="#EDEDED" stroke="#CCCCCC" stroke-width="0.5"/>
+      <!-- Gene labels -->
+      <text x="-3" y="12" text-anchor="end" font-size="5.5" fill="#5A5A5A">VHL</text>
+      <text x="-3" y="24" text-anchor="end" font-size="5.5" fill="#5A5A5A">PBRM1</text>
+      <text x="-3" y="36" text-anchor="end" font-size="5.5" fill="#5A5A5A">FGFR3</text>
+      <text x="-3" y="48" text-anchor="end" font-size="5.5" fill="#5A5A5A">TP53</text>
+      <!-- Binary mutation grid (oncoprint-style) -->
+      <rect x="6" y="5" width="12" height="7" rx="1" fill="#D49E8D" opacity="0.8"/>
+      <rect x="26" y="5" width="12" height="7" rx="1" fill="#EDEDED"/>
+      <rect x="46" y="5" width="12" height="7" rx="1" fill="#D49E8D" opacity="0.8"/>
+      <rect x="66" y="5" width="12" height="7" rx="1" fill="#D49E8D" opacity="0.6"/>
+      <rect x="86" y="5" width="12" height="7" rx="1" fill="#EDEDED"/>
+
+      <rect x="6" y="17" width="12" height="7" rx="1" fill="#EDEDED"/>
+      <rect x="26" y="17" width="12" height="7" rx="1" fill="#D49E8D" opacity="0.7"/>
+      <rect x="46" y="17" width="12" height="7" rx="1" fill="#EDEDED"/>
+      <rect x="66" y="17" width="12" height="7" rx="1" fill="#D49E8D" opacity="0.8"/>
+      <rect x="86" y="17" width="12" height="7" rx="1" fill="#EDEDED"/>
+
+      <rect x="6" y="29" width="12" height="7" rx="1" fill="#EDEDED"/>
+      <rect x="26" y="29" width="12" height="7" rx="1" fill="#EDEDED"/>
+      <rect x="46" y="29" width="12" height="7" rx="1" fill="#D49E8D" opacity="0.9"/>
+      <rect x="66" y="29" width="12" height="7" rx="1" fill="#EDEDED"/>
+      <rect x="86" y="29" width="12" height="7" rx="1" fill="#D49E8D" opacity="0.7"/>
+
+      <rect x="6" y="41" width="12" height="7" rx="1" fill="#D49E8D" opacity="0.6"/>
+      <rect x="26" y="41" width="12" height="7" rx="1" fill="#D49E8D" opacity="0.9"/>
+      <rect x="46" y="41" width="12" height="7" rx="1" fill="#EDEDED"/>
+      <rect x="66" y="41" width="12" height="7" rx="1" fill="#EDEDED"/>
+      <rect x="86" y="41" width="12" height="7" rx="1" fill="#D49E8D" opacity="0.8"/>
+    </g>
+    <text x="70" y="228" text-anchor="middle" font-size="7" fill="#5A5A5A">samples →</text>
+
+    <!-- Integration bracket -->
+    <text x="70" y="258" text-anchor="middle" font-size="8" fill="#5A5A5A" font-style="italic">integrate per patient</text>
+    <path d="M20,245 L70,265 L120,245" fill="none" stroke="#5A5A5A" stroke-width="0.8"/>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- FLOW ARROW: Data → ML Model -->
+  <!-- ============================================================ -->
+  <path d="M440,270 L490,270" fill="none" stroke="#5A5A5A" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 3: ML MODEL (center) -->
+  <!-- ============================================================ -->
+  <g id="section_ml" transform="translate(505, 195)">
+    <rect x="-15" y="-15" width="140" height="170" rx="12" fill="#7DBCAB" fill-opacity="0.12" stroke="#7DBCAB" stroke-width="1"/>
+
+    <!-- Gear/brain icon for ML -->
+    <g transform="translate(55, 40)">
+      <!-- Simplified gear -->
+      <circle cx="0" cy="0" r="22" fill="#7DBCAB" opacity="0.3" stroke="#5A9E8E" stroke-width="1"/>
+      <circle cx="0" cy="0" r="12" fill="#7DBCAB" opacity="0.5" stroke="#5A9E8E" stroke-width="0.8"/>
+      <circle cx="0" cy="0" r="4" fill="#FFFFFF" stroke="#5A9E8E" stroke-width="0.8"/>
+      <!-- Gear teeth (simplified) -->
+      <rect x="-3" y="-26" width="6" height="8" rx="1" fill="#7DBCAB" stroke="#5A9E8E" stroke-width="0.5"/>
+      <rect x="-3" y="18" width="6" height="8" rx="1" fill="#7DBCAB" stroke="#5A9E8E" stroke-width="0.5"/>
+      <rect x="-26" y="-3" width="8" height="6" rx="1" fill="#7DBCAB" stroke="#5A9E8E" stroke-width="0.5"/>
+      <rect x="18" y="-3" width="8" height="6" rx="1" fill="#7DBCAB" stroke="#5A9E8E" stroke-width="0.5"/>
+      <!-- Diagonal teeth -->
+      <rect x="12" y="-20" width="6" height="8" rx="1" fill="#7DBCAB" stroke="#5A9E8E" stroke-width="0.5" transform="rotate(45, 15, -16)"/>
+      <rect x="-18" y="12" width="6" height="8" rx="1" fill="#7DBCAB" stroke="#5A9E8E" stroke-width="0.5" transform="rotate(45, -15, 16)"/>
+      <rect x="-18" y="-20" width="6" height="8" rx="1" fill="#7DBCAB" stroke="#5A9E8E" stroke-width="0.5" transform="rotate(-45, -15, -16)"/>
+      <rect x="12" y="12" width="6" height="8" rx="1" fill="#7DBCAB" stroke="#5A9E8E" stroke-width="0.5" transform="rotate(-45, 15, 16)"/>
+    </g>
+
+    <text x="55" y="85" text-anchor="middle" font-size="11" font-weight="bold" fill="#2D2D2D">L2 Logistic</text>
+    <text x="55" y="99" text-anchor="middle" font-size="11" font-weight="bold" fill="#2D2D2D">Regression</text>
+    <text x="55" y="118" text-anchor="middle" font-size="8" fill="#5A5A5A" font-style="italic">per gene × per cancer</text>
+    <text x="55" y="135" text-anchor="middle" font-size="8" fill="#5A5A5A" font-style="italic">nested CV + Optuna</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- FLOW ARROWS: ML → Predictions -->
+  <!-- ============================================================ -->
+  <!-- Top arrow to RCC -->
+  <path d="M645,245 C670,245 670,155 695,155" fill="none" stroke="#7B9EC4" stroke-width="1.2" marker-end="url(#arrow-teal)"/>
+  <!-- Bottom arrow to UC -->
+  <path d="M645,310 C670,310 670,380 695,380" fill="none" stroke="#7B9EC4" stroke-width="1.2" marker-end="url(#arrow-teal)"/>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 4: PREDICTION TARGETS (right) -->
+  <!-- ============================================================ -->
+
+  <!-- RCC Block -->
+  <g id="rcc_predictions" transform="translate(700, 95)">
+    <rect x="0" y="0" width="230" height="120" rx="8" fill="#FAFAFA" stroke="#7B9EC4" stroke-width="1.2"/>
+
+    <!-- Kidney icon (simplified) -->
+    <g transform="translate(30, 35)">
+      <path d="M0,-18 C12,-18 18,-10 18,0 C18,12 10,20 0,18 C-4,17 -6,12 -6,8 C-6,4 -4,2 0,4 C-10,10 -18,8 -18,0 C-18,-10 -12,-18 0,-18Z" fill="#D49E8D" opacity="0.5" stroke="#B07E6E" stroke-width="0.8"/>
+    </g>
+
+    <text x="70" y="22" font-size="12" font-weight="bold" fill="#2D2D2D">RCC</text>
+    <text x="100" y="22" font-size="9" fill="#5A5A5A">(n = 87)</text>
+
+    <!-- Gene mutation cards -->
+    <g transform="translate(60, 35)">
+      <rect x="0" y="0" width="38" height="22" rx="3" fill="#F2E5A0" stroke="#D4C882" stroke-width="0.5"/>
+      <text x="19" y="14" text-anchor="middle" font-size="8" font-weight="bold" fill="#2D2D2D">VHL</text>
+
+      <rect x="42" y="0" width="38" height="22" rx="3" fill="#F2E5A0" stroke="#D4C882" stroke-width="0.5"/>
+      <text x="61" y="14" text-anchor="middle" font-size="8" font-weight="bold" fill="#2D2D2D">PBRM1</text>
+
+      <rect x="84" y="0" width="38" height="22" rx="3" fill="#F2E5A0" stroke="#D4C882" stroke-width="0.5"/>
+      <text x="103" y="14" text-anchor="middle" font-size="8" font-weight="bold" fill="#2D2D2D">BAP1</text>
+
+      <rect x="126" y="0" width="38" height="22" rx="3" fill="#F2E5A0" stroke="#D4C882" stroke-width="0.5"/>
+      <text x="145" y="14" text-anchor="middle" font-size="8" font-weight="bold" fill="#2D2D2D">SETD2</text>
+    </g>
+
+    <text x="115" y="80" text-anchor="middle" font-size="7.5" fill="#5A5A5A" font-style="italic">chromatin remodeling / tumor suppressor</text>
+
+    <!-- Prediction arrows to each gene -->
+    <text x="115" y="100" text-anchor="middle" font-size="7" fill="#7DBCAB">miRNA → mutation status</text>
+  </g>
+
+  <!-- UC Block -->
+  <g id="uc_predictions" transform="translate(700, 315)">
+    <rect x="0" y="0" width="230" height="120" rx="8" fill="#FAFAFA" stroke="#7B9EC4" stroke-width="1.2"/>
+
+    <!-- Bladder icon (simplified) -->
+    <g transform="translate(30, 38)">
+      <ellipse cx="0" cy="0" rx="14" ry="16" fill="#9DC3E6" opacity="0.4" stroke="#7BAFC9" stroke-width="0.8"/>
+      <path d="M0,16 L0,24" stroke="#7BAFC9" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+
+    <text x="70" y="22" font-size="12" font-weight="bold" fill="#2D2D2D">UC</text>
+    <text x="94" y="22" font-size="9" fill="#5A5A5A">(n = 98)</text>
+
+    <!-- Gene mutation cards -->
+    <g transform="translate(60, 35)">
+      <rect x="0" y="0" width="38" height="22" rx="3" fill="#F2E5A0" stroke="#D4C882" stroke-width="0.5"/>
+      <text x="19" y="14" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#2D2D2D">KDM6A</text>
+
+      <rect x="42" y="0" width="38" height="22" rx="3" fill="#F2E5A0" stroke="#D4C882" stroke-width="0.5"/>
+      <text x="61" y="14" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#2D2D2D">KMT2D</text>
+
+      <rect x="84" y="0" width="38" height="22" rx="3" fill="#F2E5A0" stroke="#D4C882" stroke-width="0.5"/>
+      <text x="103" y="14" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#2D2D2D">FGFR3</text>
+
+      <rect x="126" y="0" width="38" height="22" rx="3" fill="#F2E5A0" stroke="#D4C882" stroke-width="0.5"/>
+      <text x="145" y="14" text-anchor="middle" font-size="8" font-weight="bold" fill="#2D2D2D">TP53</text>
+    </g>
+
+    <text x="115" y="80" text-anchor="middle" font-size="7.5" fill="#5A5A5A" font-style="italic">epigenetic / signaling / genome integrity</text>
+
+    <text x="115" y="100" text-anchor="middle" font-size="7" fill="#7DBCAB">miRNA → mutation status</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- BOTTOM CAPTION -->
+  <!-- ============================================================ -->
+  <text x="480" y="500" text-anchor="middle" font-size="8.5" fill="#5A5A5A">Urinary EV-derived miRNA profiles integrated with sample-matched targeted sequencing to predict cancer-specific driver mutations via L2 logistic regression</text>
+
+</svg>
